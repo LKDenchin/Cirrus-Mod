@@ -112,6 +112,22 @@ class AppSettings : public QObject
     CIRRUS_SETTING(double, volume, setVolume, "playback/volume", 1.0)
     CIRRUS_SETTING(int, playOrder, setPlayOrder, "playback/order", 0)
     CIRRUS_SETTING(int, playRepeat, setPlayRepeat, "playback/repeat", 0)
+    // When the service has no full track for a song (no copyright, region lock, or only
+    // a VIP preview clip), look for the same song on other platforms and play that
+    // instead. Off until the user turns it on; the official answer always wins when it
+    // is a full track.
+    CIRRUS_SETTING(bool, thirdPartySources, setThirdPartySources, "playback/thirdPartySources",
+                   false)
+    // Which platforms the fallback may use, in the order they are tried. Empty means no
+    // platform at all — the settings page writes every platform it knows on first use,
+    // so an empty list is a deliberate "none", not "not configured yet".
+    CIRRUS_SETTING(QStringList, thirdPartyPlatforms, setThirdPartyPlatforms,
+                   "playback/thirdPartyPlatforms", QStringList())
+    // Every platform the app knows, in the order the settings page shows them, including
+    // the ones switched off. Kept apart from the list above so that turning a platform
+    // off does not lose its place in the order.
+    CIRRUS_SETTING(QStringList, thirdPartyOrder, setThirdPartyOrder, "playback/thirdPartyOrder",
+                   QStringList())
 
     // Lyrics.
     CIRRUS_SETTING(bool, showTranslation, setShowTranslation, "lyrics/showTranslation", true)

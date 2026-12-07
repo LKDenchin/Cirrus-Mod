@@ -71,4 +71,13 @@ SettingsGroup {
         value: App.settings.resumeOnStart
         onSwitched: value => App.settings.resumeOnStart = value
     }
+    SwitchSetting {
+        text: qsTr("第三方音源")
+        supportingText: qsTr("歌曲没有版权或只能试听时，改用其他平台的同一首歌")
+        value: App.settings.thirdPartySources
+        onSwitched: value => App.settings.thirdPartySources = value
+    }
+    // Which platforms, and in which order they are tried. Only shown while the fallback
+    // is on: with it off the list would be settings for something that never happens.
+    SourceOrderSetting {}
 }

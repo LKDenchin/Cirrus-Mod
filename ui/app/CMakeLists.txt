@@ -57,6 +57,7 @@ qt_add_qml_module(appCirrusMusic
         settings/MenuSetting.qml
         settings/ActionSetting.qml
         settings/SliderSetting.qml
+        settings/SourceOrderSetting.qml
         settings/SeedSwatches.qml
         settings/CustomSeedDialog.qml
         settings/FontPickerDialog.qml
