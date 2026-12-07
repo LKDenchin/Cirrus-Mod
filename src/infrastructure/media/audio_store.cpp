@@ -156,7 +156,12 @@ qint64 AudioStream::read(qint64 position, char* out, qint64 maximum)
     qint64 end = 0;
     {
         std::unique_lock lock(s.lock);
-        const bool moved = s.wanted != position;
+        // Tell the downloader where we are when the reader has come a long way from where
+        // it last said so, not on every read. FFmpeg reads frame by frame, and a notice
+        // per frame queues one cross-thread call per frame on the owner's thread — while
+        // a seek is landing, that is hundreds of them, and the window stops answering.
+        const qint64 reach = qint64(s.chunkBytes) * 4;
+        const bool moved = s.hinted < 0 || position - s.hinted > reach || s.hinted - position > reach;
         s.wanted = position;
         bool asked = false;
         while (!s.available(position)) {
@@ -166,6 +171,7 @@ qint64 AudioStream::read(qint64 position, char* out, qint64 maximum)
             // interrupted: a seek's read past the download must move it (2026-11-22).
             if (moved && !asked) {
                 asked = true; // tell the downloader once where we are
+                s.hinted = position;
                 lock.unlock();
                 if (auto* store = m_store.data())
                     QMetaObject::invokeMethod(
@@ -310,7 +316,8 @@ AudioStore::Download* AudioStore::create(const MediaSource& source, PlaybackErro
             *failure = error;
         return nullptr;
     };
-    if (!approvedMediaUrl(source.url))
+    if (!approvedMediaUrl(source.url) &&
+        !(source.thirdParty && approvedThirdPartyMediaUrl(source.url)))
         return refuse(PlaybackError::UnsafeSource);
     if (source.size <= 0 || source.size > m_options.maximumFileBytes)
         return refuse(PlaybackError::TooLarge);
@@ -402,12 +409,16 @@ void AudioStore::refresh(quint64 stream, QUrl url, QDeadlineTimer validUntil)
     const auto d = m_downloads.value(stream);
     if (!d || !d->waitingUrl)
         return;
-    if (!approvedMediaUrl(url, true)) {
+    // A refreshed address must stay on the same kind of host the download started from:
+    // a third-party download may not be redirected onto the official CDN or vice versa.
+    const auto approved = d->source.thirdParty ? approvedThirdPartyMediaUrl(url)
+                                               : approvedMediaUrl(url, true);
+    if (!approved) {
         fail(*d, PlaybackError::UnsafeSource);
         return;
     }
     log::info(lcMedia, "audio.url_refreshed", {"dl", d->id});
-    d->url = *approvedMediaUrl(url, true);
+    d->url = *approved;
     d->source.validUntil = validUntil;
     d->waitingUrl = false;
     d->refreshTimer.stop();
@@ -439,8 +450,12 @@ void AudioStore::want(quint64 id)
             wanted = d->state->wanted;
             there = wanted < 0 || d->state->available(wanted);
         }
-        const bool coming = wanted >= d->requestStart && wanted < d->requestEnd &&
-                            wanted < d->position + m_options.aheadBytes;
+        // A seek elsewhere: start over there; what came stays. Reads that only wander
+        // around the running request must not restart it — while FFmpeg lands on a seek
+        // target it reads backwards over bytes that are already there, and a restart on
+        // each of those reads would keep the download from ever getting anywhere.
+        const bool coming = wanted >= d->requestStart - m_options.aheadBytes &&
+                            wanted < d->requestEnd + m_options.aheadBytes;
         if (there || coming)
             return;
         abortReply(*d); // a seek elsewhere: start over there; what came stays
@@ -653,8 +668,12 @@ void AudioStore::finished(quint64 id)
     abortReply(*d);
     if (status == 301 || status == 302 || status == 303 || status == 307 || status == 308) {
         const auto url = base.resolved(QUrl::fromEncoded(location, QUrl::StrictMode));
+        // A redirect may not move a download to another kind of host: an official
+        // download stays on the official CDN, a third-party one on that platform's hosts.
+        const auto redirectOk = d->source.thirdParty ? approvedThirdPartyMediaUrl(url)
+                                                     : approvedMediaUrl(url);
         if (++d->redirects > kMaximumRedirects || location.isEmpty() || location.size() > 8192 ||
-            !approvedMediaUrl(url)) {
+            !redirectOk) {
             fail(*d, PlaybackError::UnsafeSource);
             return;
         }

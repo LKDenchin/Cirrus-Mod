@@ -31,6 +31,7 @@ struct AudioStreamState {
     qint64 activeStart = 0; // the running request has written [activeStart, activeEnd)
     qint64 activeEnd = 0;
     qint64 wanted = -1; // the reader's last position, a hint for the downloader
+    qint64 hinted = -1; // the position the downloader was last told about
     std::optional<domain::PlaybackError> failure;
     [[nodiscard]] bool available(qint64 position) const; // lock held
     [[nodiscard]] bool complete() const;                 // lock held
