@@ -27,5 +27,10 @@ struct MediaSource {
     // (preview clips say gain 1.5, peak 0). Physical too: for volume normalization only.
     std::optional<float> gainDb;
     float peak = 0;
+    // Where the address came from. The official service's own CDN and a third-party
+    // platform are held to different host rules (media_source_policy.h), so the media
+    // layer has to know which one it is holding. Last, so existing aggregate
+    // initialisation of the fields above keeps meaning what it did.
+    bool thirdParty = false;
 };
 } // namespace cirrus::domain

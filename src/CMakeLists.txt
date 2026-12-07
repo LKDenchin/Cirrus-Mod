@@ -350,6 +350,16 @@ add_library(cirrus_netease_music STATIC
     infrastructure/netease/music/listening_report_gateway.h
     infrastructure/netease/music/stream_resolver.cpp
     infrastructure/netease/music/stream_resolver.h
+    infrastructure/thirdparty/music_source.h
+    infrastructure/thirdparty/music_matcher.cpp
+    infrastructure/thirdparty/source_http.cpp
+    infrastructure/thirdparty/source_http.h
+    infrastructure/thirdparty/platform_sources.cpp
+    infrastructure/thirdparty/platform_sources.h
+    infrastructure/thirdparty/kw_des.cpp
+    infrastructure/thirdparty/kw_des.h
+    infrastructure/thirdparty/source_fallback.cpp
+    infrastructure/thirdparty/source_fallback.h
     infrastructure/netease/music/lyric_parser.cpp
     infrastructure/netease/music/lyric_parser.h
     infrastructure/netease/music/podcast_mapper.cpp
