@@ -1,7 +1,7 @@
 <p align="center"><img src="ui/app/icons/cirrus-256.png" width="128" alt="Cirrus-Mod"></p>
 
 <p align="center">
-  <a href="https://github.com/LKDenchin/LKMusic/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/LKDenchin/LKMusic?style=flat-square&logo=github" /></a>
+  <a href="https://github.com/LKDenchin/Cirrus-Mod/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/LKDenchin/Cirrus-Mod?style=flat-square&logo=github" /></a>
   <a href="https://www.qt.io/"><img alt="Qt" src="https://img.shields.io/badge/Qt-6.10%2B-41CD52?style=flat-square&logo=qt&logoColor=white" /></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" /></a>
 </p>
@@ -93,7 +93,7 @@ Play and browse the songs in your cloud drive and check its usage; upload local 
 
 ## Installation
 
-Download from [Releases](https://github.com/LKDenchin/LKMusic/releases):
+Download from [Releases](https://github.com/LKDenchin/Cirrus-Mod/releases):
 
 | System | File | Install |
 | --- | --- | --- |
@@ -107,8 +107,8 @@ The deb and AppImage bundles ship their own Qt and FFmpeg, so they do not depend
 On Arch Linux, build and install with the [PKGBUILD](packaging/aur/PKGBUILD) in this repository:
 
 ```bash
-git clone https://github.com/LKDenchin/LKMusic.git
-cd LKMusic/packaging/aur && makepkg -si
+git clone https://github.com/LKDenchin/Cirrus-Mod.git
+cd Cirrus-Mod/packaging/aur && makepkg -si
 ```
 
 ## Building from source
@@ -193,7 +193,7 @@ python3 tools/now-playing/cirrus_now_playing.py --once   # print a single snapsh
 
 ## Reporting issues
 
-Report issues on [Issues](https://github.com/LKDenchin/LKMusic/issues). For playback failures or content that will not load, generate a diagnostic bundle under **Settings › Diagnostics** and attach it: it contains logs and system information, and no account credentials.
+Report issues on [Issues](https://github.com/LKDenchin/Cirrus-Mod/issues). For playback failures or content that will not load, generate a diagnostic bundle under **Settings › Diagnostics** and attach it: it contains logs and system information, and no account credentials.
 
 ## Notice
 

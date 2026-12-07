@@ -1,7 +1,7 @@
 <p align="center"><img src="ui/app/icons/cirrus-256.png" width="128" alt="Cirrus-Mod"></p>
 
 <p align="center">
-  <a href="https://github.com/LKDenchin/LKMusic/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/LKDenchin/LKMusic?style=flat-square&logo=github" /></a>
+  <a href="https://github.com/LKDenchin/Cirrus-Mod/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/LKDenchin/Cirrus-Mod?style=flat-square&logo=github" /></a>
   <a href="https://www.qt.io/"><img alt="Qt" src="https://img.shields.io/badge/Qt-6.10%2B-41CD52?style=flat-square&logo=qt&logoColor=white" /></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" /></a>
 </p>
@@ -93,7 +93,7 @@ Cirrus-Mod 是网易云音乐的第三方桌面客户端，用 C++ 和 Qt Quick 
 
 ## 安装
 
-从 [Releases](https://github.com/LKDenchin/LKMusic/releases) 下载：
+从 [Releases](https://github.com/LKDenchin/Cirrus-Mod/releases) 下载：
 
 | 系统 | 文件 | 安装 |
 | --- | --- | --- |
@@ -107,8 +107,8 @@ deb 和 AppImage 自带 Qt 和 FFmpeg，不依赖系统里的版本。
 Arch Linux 可用仓库里的 [PKGBUILD](packaging/aur/PKGBUILD) 打包安装：
 
 ```bash
-git clone https://github.com/LKDenchin/LKMusic.git
-cd LKMusic/packaging/aur && makepkg -si
+git clone https://github.com/LKDenchin/Cirrus-Mod.git
+cd Cirrus-Mod/packaging/aur && makepkg -si
 ```
 
 ## 从源码构建
@@ -193,7 +193,7 @@ python3 tools/now-playing/cirrus_now_playing.py --once   # 打印一份快照（
 
 ## 反馈问题
 
-在 [Issues](https://github.com/LKDenchin/LKMusic/issues) 报告问题。遇到播放失败、加载不出来之类的情况，请在 **设置 › 诊断** 里生成一个诊断包附上：里面有日志和系统信息，不含账号凭据。
+在 [Issues](https://github.com/LKDenchin/Cirrus-Mod/issues) 报告问题。遇到播放失败、加载不出来之类的情况，请在 **设置 › 诊断** 里生成一个诊断包附上：里面有日志和系统信息，不含账号凭据。
 
 ## 声明
 
